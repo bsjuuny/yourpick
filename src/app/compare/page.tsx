@@ -1,7 +1,7 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import CompareTable from '@/components/CompareTable';
 import { Loader2, ArrowLeft, Award } from 'lucide-react';
 import { useCompareStore } from '@/store/useCompareStore';
@@ -10,9 +10,11 @@ import type { Institution } from '@/types/institution';
 function CompareContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const pathname = usePathname();
     const idsParam = searchParams.get('ids');
     const ids = idsParam ? idsParam.split(',') : [];
     const compareIds = useCompareStore((state) => state.compareIds);
+    const removeCompareId = useCompareStore((state) => state.removeCompareId);
     const targetIds = ids.length > 0 ? ids : compareIds;
     // effect 의존성은 문자열 하나로 둔다(배열은 렌더마다 새로 만들어진다).
     const targetKey = targetIds.join(',');
@@ -71,7 +73,27 @@ function CompareContent() {
         });
     }, [targetKey]);
 
-    const shown = isEmpty ? [] : compareData;
+    // 제거 버튼: 비교함에서 빼고, 주소(?ids=)로 연 화면이면 주소에서도 뺀다.
+    // 주소를 그대로 두면 이 페이지는 주소의 목록을 우선하므로 표에서 사라지지 않는다.
+    const handleRemove = (item: Institution) => {
+        const key = `${item.sidoCode || '11'}_${item.sggCode || '11620'}_${item.id}`;
+        removeCompareId(key);
+        removeCompareId(item.id);
+        if (ids.length > 0) {
+            const remaining = ids.filter(id => id !== key && id !== item.id);
+            const params = new URLSearchParams(searchParams.toString());
+            if (remaining.length > 0) params.set('ids', remaining.join(','));
+            else params.delete('ids');
+            const query = params.toString();
+            router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+        }
+    };
+
+    // 다시 불러오기를 기다리지 않고 바로 표에서 뺀다.
+    const shown = isEmpty ? [] : compareData.filter(inst => {
+        const key = `${inst.sidoCode || '11'}_${inst.sggCode || '11620'}_${inst.id}`;
+        return targetIds.includes(key) || targetIds.includes(inst.id);
+    });
     if (!isEmpty && isLoading) {
         return (
             <div className="flex justify-center py-20" role="status" aria-label="비교 데이터를 불러오는 중입니다">
@@ -119,7 +141,7 @@ function CompareContent() {
                         담아 둔 기관 중 {missingCount}곳은 현재 공시 목록에 없어 표시하지 못했어요. 휴지·폐지되었거나 지역 코드가 바뀌었을 수 있으니 기관이나 공시 포털에서 확인해 주세요.
                     </p>
                 )}
-                <CompareTable data={shown} />
+                <CompareTable data={shown} onRemove={handleRemove} />
             </div>
 
             {shown.length < 2 && (

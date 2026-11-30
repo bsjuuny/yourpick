@@ -41,6 +41,8 @@ function useClassHistory(data: Institution[]) {
 
 interface Props {
     data: Institution[];
+    /** 비교 페이지가 주소(?ids=)도 함께 고칠 수 있게 넘긴다. 없으면 비교함에서만 뺀다. */
+    onRemove?: (item: Institution) => void;
 }
 
 interface Row {
@@ -325,7 +327,7 @@ function fitRows(results: FitResult[]): Row[] {
     return rows;
 }
 
-export default function CompareTable({ data }: Props) {
+export default function CompareTable({ data, onRemove }: Props) {
     const removeCompareId = useCompareStore((state) => state.removeCompareId);
     const fitConditions = useFitConditionsStore((s) => s.conditions);
     const fitLocation = useFitConditionsStore((s) => s.location);
@@ -394,7 +396,7 @@ export default function CompareTable({ data }: Props) {
                             {data.map((item) => (
                                 <th key={item.id} scope="col" className={`relative px-4 pt-8 pb-6 border-b border-slate-100 bg-white text-center ${DATA_COL}`}>
                                     <button
-                                        onClick={() => removeCompareId(institutionKey(item))}
+                                        onClick={() => (onRemove ? onRemove(item) : removeCompareId(institutionKey(item)))}
                                         aria-label={`${item.name} 비교에서 제거`}
                                         className="absolute top-3 right-3 p-2 rounded-xl text-slate-300 hover:bg-rose-50 hover:text-rose-500 transition-colors"
                                     >
