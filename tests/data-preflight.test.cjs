@@ -102,6 +102,39 @@ test('mock API responses reject authentication failures and accept valid schemas
     );
 });
 
+test('childcare preflight accepts XML and INFO-200 but rejects empty or plain-text bodies', async () => {
+    const selection = parseSourceSelection(['--only=childcare']);
+    const config = { kindergartenKey: '', childcareKey: 'never-print-c' };
+    const run = body => runPreflight({
+        config,
+        selection,
+        checks: {
+            requestKindergarten: async () => assert.fail('must not request kindergarten API'),
+            requestChildcare: async () => body,
+        },
+    });
+
+    assert.deepEqual(await run('<response><item><stcode>C1</stcode></item></response>'), { childcare: 'ok' });
+    assert.deepEqual(await run('<?xml version="1.0" encoding="UTF-8"?>\n<response>\n<item><stcode>C1</stcode></item>\n</response>'), { childcare: 'ok' });
+    assert.deepEqual(await run('<response><errcode>INFO-200</errcode></response>'), { childcare: 'ok' });
+
+    for (const body of ['', '   \n', 'Service temporarily unavailable', 'high traffic, try later', '<html><body>error</body></html>', undefined]) {
+        await assert.rejects(
+            run(body),
+            (error) => error.exitCode === 3
+                && /빈 응답|XML이 아닌 응답/.test(error.message)
+                && !error.message.includes(config.childcareKey),
+            `body ${JSON.stringify(body)} must fail preflight`,
+        );
+    }
+    await assert.rejects(run('<response><errcode>INFO-100</errcode></response>'), /INFO-100/);
+});
+
+test('collector classification keeps plain-text traffic replies non-fatal', () => {
+    const { classifyChildcareResponse } = require('../scripts/data-preflight');
+    assert.equal(classifyChildcareResponse('high traffic, try later').kind, 'ok');
+});
+
 test('a missing key exits before touching existing data or fetch history', () => {
     const root = path.resolve(__dirname, '..');
     const manifest = path.join(root, 'public/data/fetch-manifest.json');

@@ -48,6 +48,17 @@ function classifyChildcareResponse(xml) {
     return { kind: 'fatal', code };
 }
 
+// Preflight-only: the collector shares classifyChildcareResponse and must keep its
+// plain-text "traffic" wait path, so the stricter shape check lives here.
+function classifyChildcarePreflightBody(xml) {
+    const body = typeof xml === 'string' ? xml : '';
+    const verdict = classifyChildcareResponse(body);
+    if (verdict.code) return verdict;
+    if (!body.trim()) return { kind: 'fatal', code: null, reason: 'empty-response' };
+    if (!/<response[\s>/]/i.test(body)) return { kind: 'fatal', code: null, reason: 'unexpected-response' };
+    return { kind: 'ok', code: null };
+}
+
 function requestText(url, transport, timeoutMs = 15000) {
     return new Promise((resolve, reject) => {
         const request = transport.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (response) => {
@@ -108,9 +119,13 @@ async function runPreflight({ config, selection, checks }) {
 
     if (selection.childcare) {
         const xml = await liveChecks.requestChildcare();
-        const verdict = classifyChildcareResponse(xml);
+        const verdict = classifyChildcarePreflightBody(xml);
         if (verdict.kind === 'fatal') {
-            throw new PreflightError(`어린이집 API 인증에 실패했습니다 (${verdict.code}).`, 3);
+            if (verdict.code) {
+                throw new PreflightError(`어린이집 API 인증에 실패했습니다 (${verdict.code}).`, 3);
+            }
+            const what = verdict.reason === 'empty-response' ? '빈 응답' : 'XML이 아닌 응답';
+            throw new PreflightError(`어린이집 API가 ${what}을 보냈습니다. 수집을 시작하지 않습니다.`, 3);
         }
         results.childcare = 'ok';
     }
@@ -123,6 +138,7 @@ module.exports = {
     assertRequiredConfiguration,
     classifyKindergartenResponse,
     classifyChildcareResponse,
+    classifyChildcarePreflightBody,
     createLiveChecks,
     runPreflight,
 };
