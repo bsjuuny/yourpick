@@ -6,9 +6,9 @@
     "provinces": 16,
     "municipalities": 230
   },
-  "total": 32541,
+  "total": 32538,
   "regionConsistent": 31630,
-  "unconfirmed": 911,
+  "unconfirmed": 908,
   "bySource": {
     "유치원": {
       "total": 7521,
@@ -16,21 +16,21 @@
       "unconfirmed": 53
     },
     "어린이집": {
-      "total": 25020,
+      "total": 25017,
       "regionConsistent": 24162,
-      "unconfirmed": 858
+      "unconfirmed": 855
     }
   },
   "reasons": {
-    "known_placeholder": 201,
-    "region_mismatch": 364,
-    "duplicate_coordinate_unconfirmed": 705,
+    "known_placeholder": 203,
+    "region_mismatch": 365,
+    "duplicate_coordinate_unconfirmed": 703,
     "missing_or_invalid_coordinate": 41,
     "address_region_unconfirmed": 7,
     "outside_korea": 2
   },
-  "duplicateGroups": 933,
-  "suspiciousDuplicateGroups": 214,
+  "duplicateGroups": 929,
+  "suspiciousDuplicateGroups": 212,
   "issues": [
     {
       "file": "11_11110_childcare.json",
@@ -562,50 +562,6 @@
       "source": "어린이집",
       "name": "구립 물빛숲어린이집",
       "address": "서울특별시 은평구 은평터널로 27",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "11_11380_childcare.json",
-      "id": "11380000701",
-      "source": "어린이집",
-      "name": "구립 힐스하늘어린이집",
-      "address": "서울특별시 은평구 역말로 150 2단지",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "11_11380_childcare.json",
-      "id": "11380000700",
-      "source": "어린이집",
-      "name": "구립 힐스햇빛어린이집",
-      "address": "서울특별시 은평구 역말로 150 1단지",
       "sourceCoordinates": {
         "latitude": "37.566470",
         "longitude": "126.977963"
@@ -2863,6 +2819,50 @@
       ]
     },
     {
+      "file": "12_12840_childcare.json",
+      "id": "12840000001",
+      "source": "어린이집",
+      "name": "공립그랑포레어린이집",
+      "address": "전남광주통합특별시 장성군 진원면 첨단연구7로 70",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "12_12840_childcare.json",
+      "id": "12840000002",
+      "source": "어린이집",
+      "name": "공립힐스테이트가온어린이집",
+      "address": "전남광주통합특별시 장성군 진원면 첨단연구7로 100",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
       "file": "12_12870_childcare.json",
       "id": "46910000001",
       "source": "어린이집",
@@ -3008,26 +3008,6 @@
       ]
     },
     {
-      "file": "26_26260_childcare.json",
-      "id": "26260000171",
-      "source": "어린이집",
-      "name": "명륜자이어린이집",
-      "address": "부산광역시 동래구 명륜로139번길 22",
-      "sourceCoordinates": {
-        "latitude": "37.56416648674656",
-        "longitude": "126.97992070654416"
-      },
-      "reasons": [
-        "region_mismatch"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
       "file": "26_26290_childcare.json",
       "id": "26290000230",
       "source": "어린이집",
@@ -3158,6 +3138,28 @@
       ]
     },
     {
+      "file": "26_26410_childcare.json",
+      "id": "26410000192",
+      "source": "어린이집",
+      "name": "금정메종카운티어린이집",
+      "address": "부산광역시 금정구 금단로 105 (남산동, 이편한세상 금정 메종카운티)",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
       "file": "26_26440_childcare.json",
       "id": "26440000114",
       "source": "어린이집",
@@ -3182,7 +3184,29 @@
       "id": "26440000185",
       "source": "어린이집",
       "name": "대방아이어린이집",
-      "address": "부산광역시 강서구 에코델타3로 120 114동 102호",
+      "address": "부산광역시 강서구 에코델타3로 120 114동 102호(강동동, 대방디에트르더퍼스트)",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "26_26440_childcare.json",
+      "id": "26440000188",
+      "source": "어린이집",
+      "name": "에코꼬마숲어린이집",
+      "address": "부산광역시 강서구 에코델타3로 120 109동 102호(강동동, 대방디에트르더퍼스트)",
       "sourceCoordinates": {
         "latitude": "37.566470",
         "longitude": "126.977963"
@@ -3204,7 +3228,7 @@
       "id": "26440000176",
       "source": "어린이집",
       "name": "에코이편한어린이집",
-      "address": "부산광역시 강서구 에코델타1로 42 115동 103호",
+      "address": "부산광역시 강서구 에코델타1로 42 115동 103호(강동동,  e편한세상 에코델타 센터포인트)",
       "sourceCoordinates": {
         "latitude": "35.129618928844984",
         "longitude": "129.14672876910882"
@@ -3220,6 +3244,28 @@
       "source": "어린이집",
       "name": "중흥s클래스에코델타어린이집",
       "address": "부산광역시 강서구 에코델타6로 54 중흥s클래스에코델타어린이집",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "26_26440_childcare.json",
+      "id": "26440000189",
+      "source": "어린이집",
+      "name": "키즈월드어린이집",
+      "address": "부산광역시 강서구 에코델타3로 120 109동 103호(강동동, 대방디에트르더퍼스트)",
       "sourceCoordinates": {
         "latitude": "37.566470",
         "longitude": "126.977963"
@@ -3496,6 +3542,28 @@
         {
           "code": "47290",
           "name": "경상북도 경산시"
+        }
+      ]
+    },
+    {
+      "file": "27_27140_childcare.json",
+      "id": "27140000341",
+      "source": "어린이집",
+      "name": "힐스테이트별담어린이집",
+      "address": "대구광역시 동구 동대구로83길 11 (신천동, 힐스테이트 벤처밸리)",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
         }
       ]
     },
@@ -4959,28 +5027,6 @@
     },
     {
       "file": "28_28290_childcare.json",
-      "id": "28290000015",
-      "source": "어린이집",
-      "name": "반짝반짝어린이집",
-      "address": "인천광역시 검단구 이음1로 396 2502동 104호(원당동, e편한세상 검단웰카운티)",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "28_28290_childcare.json",
       "id": "28290000009",
       "source": "어린이집",
       "name": "새봄어린이집",
@@ -5116,6 +5162,28 @@
         "region_mismatch"
       ],
       "coordinateRegions": []
+    },
+    {
+      "file": "30_30110_childcare.json",
+      "id": "30110000378",
+      "source": "어린이집",
+      "name": "센텀비스타 온뜰어린이집",
+      "address": "대전광역시 동구 대전로815번길 94 센텀비스타아파트 104동 1층",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
     },
     {
       "file": "30_30110_childcare.json",
@@ -6162,6 +6230,28 @@
     },
     {
       "file": "31_31710_childcare.json",
+      "id": "31710000241",
+      "source": "어린이집",
+      "name": "서사우미린더시그니처어린이집",
+      "address": "울산광역시 울주군 범서읍 다운서사로 198 서사우미린더시그니처아파트 관리동",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "31_31710_childcare.json",
       "id": "31710000227",
       "source": "어린이집",
       "name": "송대어린이집",
@@ -6320,46 +6410,6 @@
         {
           "code": "11140",
           "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "36_36110_childcare.json",
-      "id": "44730000088",
-      "source": "어린이집",
-      "name": "참샘어린이집",
-      "address": "세종특별자치시  나리1로 15 302동 관리동1층",
-      "sourceCoordinates": {
-        "latitude": "36.48243335091034",
-        "longitude": "127.2698467944505"
-      },
-      "reasons": [
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "36110",
-          "name": "세종특별자치시 세종시"
-        }
-      ]
-    },
-    {
-      "file": "36_36110_childcare.json",
-      "id": "44730000087",
-      "source": "어린이집",
-      "name": "첫마을라온어린이집",
-      "address": "세종특별자치시  노을3로 14 첫마을 1단지",
-      "sourceCoordinates": {
-        "latitude": "36.48243335091034",
-        "longitude": "127.2698467944505"
-      },
-      "reasons": [
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "36110",
-          "name": "세종특별자치시 세종시"
         }
       ]
     },
@@ -6884,10 +6934,10 @@
     },
     {
       "file": "41_41130_childcare.json",
-      "id": "41135000562",
+      "id": "41135000556",
       "source": "어린이집",
-      "name": "분당솔숲발도르프어린이집",
-      "address": "경기도 성남시 분당구 서판교로 165 관리동",
+      "name": "사랑해어린이집",
+      "address": "경기도 성남시 분당구 판교대장로5길 70 1007동 103호",
       "sourceCoordinates": {
         "latitude": "37.566470",
         "longitude": "126.977963"
@@ -6906,10 +6956,10 @@
     },
     {
       "file": "41_41130_childcare.json",
-      "id": "41135000556",
+      "id": "41131000314",
       "source": "어린이집",
-      "name": "사랑해어린이집",
-      "address": "경기도 성남시 분당구 판교대장로5길 70 1007동 103호",
+      "name": "신촌어린이집",
+      "address": "경기도 성남시 수정구 신촌북로 15 어린이집(신촌동,성남신촌1단지아파트)",
       "sourceCoordinates": {
         "latitude": "37.566470",
         "longitude": "126.977963"
@@ -8533,28 +8583,6 @@
     },
     {
       "file": "41_41220_childcare.json",
-      "id": "41220000838",
-      "source": "어린이집",
-      "name": "사랑어린이집",
-      "address": "경기도 평택시 브레인시티로 20 213동202호(장안동,로제비앙엘가더퍼스트)",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "41_41220_childcare.json",
       "id": "41220000186",
       "source": "어린이집",
       "name": "세교어린이집",
@@ -8610,28 +8638,6 @@
         {
           "code": "41220",
           "name": "경기도 평택시"
-        }
-      ]
-    },
-    {
-      "file": "41_41220_childcare.json",
-      "id": "41220000834",
-      "source": "어린이집",
-      "name": "시립고덕서한에듀센텀어린이집",
-      "address": "경기도 평택시 고덕국제6로 15 관리동",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
         }
       ]
     },
@@ -8714,28 +8720,6 @@
         {
           "code": "41220",
           "name": "경기도 평택시"
-        }
-      ]
-    },
-    {
-      "file": "41_41220_childcare.json",
-      "id": "41220000839",
-      "source": "어린이집",
-      "name": "작은별어린이집",
-      "address": "경기도 평택시 브레인시티로 20 215동201호(장안동,로제비앙엘가더퍼스트)",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
         }
       ]
     },
@@ -12626,6 +12610,28 @@
     },
     {
       "file": "41_41590_childcare.json",
+      "id": "41591000002",
+      "source": "어린이집",
+      "name": "사랑해어린이집",
+      "address": "경기도 화성시 만세구 향남읍 방죽로 22-8 화성향남21단지행복주택 관리동",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "41_41590_childcare.json",
       "id": "41590001377",
       "source": "어린이집",
       "name": "시립고운별어린이집",
@@ -13436,13 +13442,13 @@
     },
     {
       "file": "41_41630_childcare.json",
-      "id": "40700000214",
+      "id": "40700000258",
       "source": "어린이집",
-      "name": "리틀솔모루 어린이집",
-      "address": "경기도 양주시 고암길 275 관리동(주공3단지)",
+      "name": "로아어린이집",
+      "address": "경기도 양주시 고암길 305-40 411동 103호(덕정동, 청담마을주공4단지아파트)",
       "sourceCoordinates": {
-        "latitude": "37.83597777",
-        "longitude": "127.070382"
+        "latitude": "37.8341703",
+        "longitude": "127.0661604"
       },
       "reasons": [
         "duplicate_coordinate_unconfirmed"
@@ -13456,13 +13462,13 @@
     },
     {
       "file": "41_41630_childcare.json",
-      "id": "40700000258",
+      "id": "40700000214",
       "source": "어린이집",
-      "name": "보배어린이집",
-      "address": "경기도 양주시 고암길 305-40 411동 103호(덕정동, 청담마을주공4단지아파트)",
+      "name": "리틀솔모루 어린이집",
+      "address": "경기도 양주시 고암길 275 관리동(주공3단지)",
       "sourceCoordinates": {
-        "latitude": "37.8341703",
-        "longitude": "127.0661604"
+        "latitude": "37.83597777",
+        "longitude": "127.070382"
       },
       "reasons": [
         "duplicate_coordinate_unconfirmed"
@@ -14938,26 +14944,6 @@
     },
     {
       "file": "44_44200_childcare.json",
-      "id": "44200000450",
-      "source": "어린이집",
-      "name": "리버숲어린이집",
-      "address": "충청남도 아산시 탕정면 한내로 200 106동 103호(탕정푸르지오리버파크)",
-      "sourceCoordinates": {
-        "latitude": "36.8007127",
-        "longitude": "127.0596536"
-      },
-      "reasons": [
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "44200",
-          "name": "충청남도 아산시"
-        }
-      ]
-    },
-    {
-      "file": "44_44200_childcare.json",
       "id": "44200000241",
       "source": "어린이집",
       "name": "리틀세잔어린이집",
@@ -14993,48 +14979,6 @@
         {
           "code": "44200",
           "name": "충청남도 아산시"
-        }
-      ]
-    },
-    {
-      "file": "44_44200_childcare.json",
-      "id": "44200000303",
-      "source": "어린이집",
-      "name": "푸른솔어린이집",
-      "address": "충청남도 아산시 탕정면로 37 303동 105호(명암리, 탕정삼성트라팰리스)",
-      "sourceCoordinates": {
-        "latitude": "36.8007127",
-        "longitude": "127.0596536"
-      },
-      "reasons": [
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "44200",
-          "name": "충청남도 아산시"
-        }
-      ]
-    },
-    {
-      "file": "44_44200_childcare.json",
-      "id": "44200000839",
-      "source": "어린이집",
-      "name": "하랑누리어린이집",
-      "address": "충청남도 아산시 탕정면 한내로 200 110동 102호",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
         }
       ]
     },
@@ -15770,6 +15714,46 @@
         {
           "code": "11140",
           "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "47_47130_childcare.json",
+      "id": "47130000326",
+      "source": "어린이집",
+      "name": "꼬마숲속어린이집",
+      "address": "경상북도 경주시 현곡면 안현로 68-7 세한센시빌 109동 103호",
+      "sourceCoordinates": {
+        "latitude": "35.87217160563523",
+        "longitude": "129.20607302320576"
+      },
+      "reasons": [
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "47130",
+          "name": "경상북도 경주시"
+        }
+      ]
+    },
+    {
+      "file": "47_47130_childcare.json",
+      "id": "47130000324",
+      "source": "어린이집",
+      "name": "동그라미어린이집",
+      "address": "경상북도 경주시 안현로 68-3 새한센시빌 105/102",
+      "sourceCoordinates": {
+        "latitude": "35.87217160563523",
+        "longitude": "129.20607302320576"
+      },
+      "reasons": [
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "47130",
+          "name": "경상북도 경주시"
         }
       ]
     },
@@ -18911,26 +18895,6 @@
     },
     {
       "file": "52_52140_childcare.json",
-      "id": "45140000379",
-      "source": "어린이집",
-      "name": "아이다운어린이집",
-      "address": "전북특별자치도 익산시 하나로 483-60 (영등동,부영3차아파트)관리동",
-      "sourceCoordinates": {
-        "latitude": "35.96741336",
-        "longitude": "126.9733027"
-      },
-      "reasons": [
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "52140",
-          "name": "전북특별자치도 익산시"
-        }
-      ]
-    },
-    {
-      "file": "52_52140_childcare.json",
       "id": "52140000001",
       "source": "어린이집",
       "name": "익산 힐스테이트 어린이집",
@@ -18996,26 +18960,6 @@
       ]
     },
     {
-      "file": "52_52140_childcare.json",
-      "id": "45140000143",
-      "source": "어린이집",
-      "name": "재미나라어린이집",
-      "address": "전북특별자치도 익산시 고봉로34길 35 506동 101호(영등동, 영등3차제일아파트)",
-      "sourceCoordinates": {
-        "latitude": "35.96741336",
-        "longitude": "126.9733027"
-      },
-      "reasons": [
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "52140",
-          "name": "전북특별자치도 익산시"
-        }
-      ]
-    },
-    {
       "file": "52_52790_childcare.json",
       "id": "45790000012",
       "source": "어린이집",
@@ -19059,7 +19003,7 @@
   "duplicates": [
     {
       "coordinate": "37.56647,126.977963",
-      "count": 201,
+      "count": 203,
       "classification": "unconfirmed_duplicate",
       "members": [
         {
@@ -19103,20 +19047,6 @@
           "sggCode": "11380",
           "name": "구립 물빛숲어린이집",
           "address": "서울특별시 은평구 은평터널로 27"
-        },
-        {
-          "id": "11380000701",
-          "source": "어린이집",
-          "sggCode": "11380",
-          "name": "구립 힐스하늘어린이집",
-          "address": "서울특별시 은평구 역말로 150 2단지"
-        },
-        {
-          "id": "11380000700",
-          "source": "어린이집",
-          "sggCode": "11380",
-          "name": "구립 힐스햇빛어린이집",
-          "address": "서울특별시 은평구 역말로 150 1단지"
         },
         {
           "id": "11380000699",
@@ -19343,11 +19273,39 @@
           "address": "전남광주통합특별시 영광군 염산면 칠산로2길 7-3 새염산어린이집"
         },
         {
+          "id": "12840000001",
+          "source": "어린이집",
+          "sggCode": "12840",
+          "name": "공립그랑포레어린이집",
+          "address": "전남광주통합특별시 장성군 진원면 첨단연구7로 70"
+        },
+        {
+          "id": "12840000002",
+          "source": "어린이집",
+          "sggCode": "12840",
+          "name": "공립힐스테이트가온어린이집",
+          "address": "전남광주통합특별시 장성군 진원면 첨단연구7로 100"
+        },
+        {
+          "id": "26410000192",
+          "source": "어린이집",
+          "sggCode": "26410",
+          "name": "금정메종카운티어린이집",
+          "address": "부산광역시 금정구 금단로 105 (남산동, 이편한세상 금정 메종카운티)"
+        },
+        {
           "id": "26440000185",
           "source": "어린이집",
           "sggCode": "26440",
           "name": "대방아이어린이집",
-          "address": "부산광역시 강서구 에코델타3로 120 114동 102호"
+          "address": "부산광역시 강서구 에코델타3로 120 114동 102호(강동동, 대방디에트르더퍼스트)"
+        },
+        {
+          "id": "26440000188",
+          "source": "어린이집",
+          "sggCode": "26440",
+          "name": "에코꼬마숲어린이집",
+          "address": "부산광역시 강서구 에코델타3로 120 109동 102호(강동동, 대방디에트르더퍼스트)"
         },
         {
           "id": "26440000187",
@@ -19355,6 +19313,13 @@
           "sggCode": "26440",
           "name": "중흥s클래스에코델타어린이집",
           "address": "부산광역시 강서구 에코델타6로 54 중흥s클래스에코델타어린이집"
+        },
+        {
+          "id": "26440000189",
+          "source": "어린이집",
+          "sggCode": "26440",
+          "name": "키즈월드어린이집",
+          "address": "부산광역시 강서구 에코델타3로 120 109동 103호(강동동, 대방디에트르더퍼스트)"
         },
         {
           "id": "26440000171",
@@ -19383,6 +19348,13 @@
           "sggCode": "27140",
           "name": "상록푸른숲어린이집",
           "address": "대구광역시 동구 동호로 47 (동호동, 상록아파트)"
+        },
+        {
+          "id": "27140000341",
+          "source": "어린이집",
+          "sggCode": "27140",
+          "name": "힐스테이트별담어린이집",
+          "address": "대구광역시 동구 동대구로83길 11 (신천동, 힐스테이트 벤처밸리)"
         },
         {
           "id": "27200000141",
@@ -19595,13 +19567,6 @@
           "address": "인천광역시 검단구 동화시로 157 4310동 101호"
         },
         {
-          "id": "28290000015",
-          "source": "어린이집",
-          "sggCode": "28290",
-          "name": "반짝반짝어린이집",
-          "address": "인천광역시 검단구 이음1로 396 2502동 104호(원당동, e편한세상 검단웰카운티)"
-        },
-        {
           "id": "28290000003",
           "source": "어린이집",
           "sggCode": "28290",
@@ -19628,6 +19593,13 @@
           "sggCode": "28290",
           "name": "호반햇살어린이집",
           "address": "인천광역시 검단구 이음5로 15 3114동 102호(원당동, 호반써밋1차)"
+        },
+        {
+          "id": "30110000378",
+          "source": "어린이집",
+          "sggCode": "30110",
+          "name": "센텀비스타 온뜰어린이집",
+          "address": "대전광역시 동구 대전로815번길 94 센텀비스타아파트 104동 1층"
         },
         {
           "id": "30110000355",
@@ -19742,6 +19714,13 @@
           "address": "울산광역시 북구 화동로 67"
         },
         {
+          "id": "31710000241",
+          "source": "어린이집",
+          "sggCode": "31710",
+          "name": "서사우미린더시그니처어린이집",
+          "address": "울산광역시 울주군 범서읍 다운서사로 198 서사우미린더시그니처아파트 관리동"
+        },
+        {
           "id": "31710000240",
           "source": "어린이집",
           "sggCode": "31710",
@@ -19756,18 +19735,18 @@
           "address": "세종특별자치시  부강3길 29-8"
         },
         {
-          "id": "41135000562",
-          "source": "어린이집",
-          "sggCode": "41130",
-          "name": "분당솔숲발도르프어린이집",
-          "address": "경기도 성남시 분당구 서판교로 165 관리동"
-        },
-        {
           "id": "41135000556",
           "source": "어린이집",
           "sggCode": "41130",
           "name": "사랑해어린이집",
           "address": "경기도 성남시 분당구 판교대장로5길 70 1007동 103호"
+        },
+        {
+          "id": "41131000314",
+          "source": "어린이집",
+          "sggCode": "41130",
+          "name": "신촌어린이집",
+          "address": "경기도 성남시 수정구 신촌북로 15 어린이집(신촌동,성남신촌1단지아파트)"
         },
         {
           "id": "41135000558",
@@ -19819,32 +19798,11 @@
           "address": "경기도 평택시 고덕국제6로 49 1427-103"
         },
         {
-          "id": "41220000838",
-          "source": "어린이집",
-          "sggCode": "41220",
-          "name": "사랑어린이집",
-          "address": "경기도 평택시 브레인시티로 20 213동202호(장안동,로제비앙엘가더퍼스트)"
-        },
-        {
-          "id": "41220000834",
-          "source": "어린이집",
-          "sggCode": "41220",
-          "name": "시립고덕서한에듀센텀어린이집",
-          "address": "경기도 평택시 고덕국제6로 15 관리동"
-        },
-        {
           "id": "41220000837",
           "source": "어린이집",
           "sggCode": "41220",
           "name": "시립로제비앙모아엘가어린이집",
           "address": "경기도 평택시 브레인시티로 20 관리동"
-        },
-        {
-          "id": "41220000839",
-          "source": "어린이집",
-          "sggCode": "41220",
-          "name": "작은별어린이집",
-          "address": "경기도 평택시 브레인시티로 20 215동201호(장안동,로제비앙엘가더퍼스트)"
         },
         {
           "id": "41250000011",
@@ -20029,6 +19987,13 @@
           "address": "경기도 화성시 효행구 봉담읍 동화서북안길 51 104동 102호"
         },
         {
+          "id": "41591000002",
+          "source": "어린이집",
+          "sggCode": "41590",
+          "name": "사랑해어린이집",
+          "address": "경기도 화성시 만세구 향남읍 방죽로 22-8 화성향남21단지행복주택 관리동"
+        },
+        {
           "id": "41590001460",
           "source": "어린이집",
           "sggCode": "41590",
@@ -20195,13 +20160,6 @@
           "sggCode": "44130",
           "name": "라임어린이집",
           "address": "충청남도 천안시 동남구 성황로 40 105동 104호(문화동, 천안역필하우스에듀시티 1단지)"
-        },
-        {
-          "id": "44200000839",
-          "source": "어린이집",
-          "sggCode": "44200",
-          "name": "하랑누리어린이집",
-          "address": "충청남도 아산시 탕정면 한내로 200 110동 102호"
         },
         {
           "id": "44210000245",
@@ -26206,7 +26164,7 @@
     },
     {
       "coordinate": "37.45648219001902,126.71043720051527",
-      "count": 3,
+      "count": 2,
       "classification": "shared_building",
       "members": [
         {
@@ -26222,13 +26180,6 @@
           "sggCode": "28200",
           "name": "다인어린이집",
           "address": "인천광역시 남동구 구월로 192 1309동 101호(구월동, 구월힐스테이트)"
-        },
-        {
-          "id": "28200000244",
-          "source": "어린이집",
-          "sggCode": "28200",
-          "name": "행복아이어린이집",
-          "address": "인천광역시 남동구 구월로 192 1116동 104호(구월동, 롯데캐슬골드)"
         }
       ]
     },
@@ -28504,27 +28455,6 @@
           "sggCode": "36110",
           "name": "정부세종청사 윤빛어린이집",
           "address": "세종특별자치시  한누리대로 402 산업통상자원부동"
-        }
-      ]
-    },
-    {
-      "coordinate": "36.48243335091034,127.2698467944505",
-      "count": 2,
-      "classification": "unconfirmed_duplicate",
-      "members": [
-        {
-          "id": "44730000088",
-          "source": "어린이집",
-          "sggCode": "36110",
-          "name": "참샘어린이집",
-          "address": "세종특별자치시  나리1로 15 302동 관리동1층"
-        },
-        {
-          "id": "44730000087",
-          "source": "어린이집",
-          "sggCode": "36110",
-          "name": "첫마을라온어린이집",
-          "address": "세종특별자치시  노을3로 14 첫마을 1단지"
         }
       ]
     },
@@ -33905,27 +33835,6 @@
       ]
     },
     {
-      "coordinate": "37.15420333,127.0791684",
-      "count": 2,
-      "classification": "shared_building",
-      "members": [
-        {
-          "id": "41370000059",
-          "source": "어린이집",
-          "sggCode": "41370",
-          "name": "고은 몬테소리 어린이집",
-          "address": "경기도 오산시 운암로 90 302동 103호(부산동, 운암주공3단지아파트)"
-        },
-        {
-          "id": "41370000091",
-          "source": "어린이집",
-          "sggCode": "41370",
-          "name": "취국제1어린이집",
-          "address": "경기도 오산시 운암로 90 주공 3단지 복지관내 (부산동)"
-        }
-      ]
-    },
-    {
       "coordinate": "37.15177673,127.0780192",
       "count": 2,
       "classification": "shared_building",
@@ -37322,7 +37231,7 @@
           "id": "40700000258",
           "source": "어린이집",
           "sggCode": "41630",
-          "name": "보배어린이집",
+          "name": "로아어린이집",
           "address": "경기도 양주시 고암길 305-40 411동 103호(덕정동, 청담마을주공4단지아파트)"
         }
       ]
@@ -38763,27 +38672,6 @@
       ]
     },
     {
-      "coordinate": "36.84486728241259,127.0699254094384",
-      "count": 2,
-      "classification": "shared_building",
-      "members": [
-        {
-          "id": "44200000692",
-          "source": "어린이집",
-          "sggCode": "44200",
-          "name": "더샵잼재미어린이집",
-          "address": "충청남도 아산시 음봉면 음봉로 515-38 204동 102호(더샵레이크시티2차)"
-        },
-        {
-          "id": "44200000700",
-          "source": "어린이집",
-          "sggCode": "44200",
-          "name": "키즈숲어린이집",
-          "address": "충청남도 아산시 음봉면 음봉로 515-38 더샵2차레이크시티아파트 관리동"
-        }
-      ]
-    },
-    {
       "coordinate": "36.787655,127.111496",
       "count": 3,
       "classification": "shared_building",
@@ -38808,27 +38696,6 @@
           "sggCode": "44200",
           "name": "아기천사어린이집",
           "address": "충청남도 아산시 장재로 27 1111동 102호(장재리, 장재마을휴먼시아)"
-        }
-      ]
-    },
-    {
-      "coordinate": "36.8007127,127.0596536",
-      "count": 2,
-      "classification": "unconfirmed_duplicate",
-      "members": [
-        {
-          "id": "44200000450",
-          "source": "어린이집",
-          "sggCode": "44200",
-          "name": "리버숲어린이집",
-          "address": "충청남도 아산시 탕정면 한내로 200 106동 103호(탕정푸르지오리버파크)"
-        },
-        {
-          "id": "44200000303",
-          "source": "어린이집",
-          "sggCode": "44200",
-          "name": "푸른솔어린이집",
-          "address": "충청남도 아산시 탕정면로 37 303동 105호(명암리, 탕정삼성트라팰리스)"
         }
       ]
     },
@@ -38990,6 +38857,27 @@
           "sggCode": "44200",
           "name": "아이파크어린이집",
           "address": "충청남도 아산시 남부로 321-8 (풍기동, 아산아이파크아파트 내)"
+        }
+      ]
+    },
+    {
+      "coordinate": "36.84486728241259,127.0699254094384",
+      "count": 2,
+      "classification": "shared_building",
+      "members": [
+        {
+          "id": "44200000692",
+          "source": "어린이집",
+          "sggCode": "44200",
+          "name": "아이담어린이집",
+          "address": "충청남도 아산시 음봉면 음봉로 515-38 204동 102호(더샵레이크시티2차)"
+        },
+        {
+          "id": "44200000700",
+          "source": "어린이집",
+          "sggCode": "44200",
+          "name": "키즈숲어린이집",
+          "address": "충청남도 아산시 음봉면 음봉로 515-38 더샵2차레이크시티아파트 관리동"
         }
       ]
     },
@@ -39451,14 +39339,14 @@
     {
       "coordinate": "35.87217160563523,129.20607302320576",
       "count": 2,
-      "classification": "shared_building",
+      "classification": "unconfirmed_duplicate",
       "members": [
         {
           "id": "47130000326",
           "source": "어린이집",
           "sggCode": "47130",
           "name": "꼬마숲속어린이집",
-          "address": "경상북도 경주시 안현로 68-3 세한센시빌 109동 103호"
+          "address": "경상북도 경주시 현곡면 안현로 68-7 세한센시빌 109동 103호"
         },
         {
           "id": "47130000324",
@@ -41993,27 +41881,6 @@
           "sggCode": "52140",
           "name": "신나는어린이집",
           "address": "전북특별자치도 익산시 선화로5길 45 5동 106호(모현동1가, 중앙하이츠아파트)"
-        }
-      ]
-    },
-    {
-      "coordinate": "35.96741336,126.9733027",
-      "count": 2,
-      "classification": "unconfirmed_duplicate",
-      "members": [
-        {
-          "id": "45140000379",
-          "source": "어린이집",
-          "sggCode": "52140",
-          "name": "아이다운어린이집",
-          "address": "전북특별자치도 익산시 하나로 483-60 (영등동,부영3차아파트)관리동"
-        },
-        {
-          "id": "45140000143",
-          "source": "어린이집",
-          "sggCode": "52140",
-          "name": "재미나라어린이집",
-          "address": "전북특별자치도 익산시 고봉로34길 35 506동 101호(영등동, 영등3차제일아파트)"
         }
       ]
     },
