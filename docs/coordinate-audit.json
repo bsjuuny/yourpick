@@ -6,8 +6,8 @@
     "provinces": 16,
     "municipalities": 230
   },
-  "total": 32538,
-  "regionConsistent": 31630,
+  "total": 32535,
+  "regionConsistent": 31627,
   "unconfirmed": 908,
   "bySource": {
     "유치원": {
@@ -16,8 +16,8 @@
       "unconfirmed": 53
     },
     "어린이집": {
-      "total": 25017,
-      "regionConsistent": 24162,
+      "total": 25014,
+      "regionConsistent": 24159,
       "unconfirmed": 855
     }
   },
@@ -29,7 +29,7 @@
     "address_region_unconfirmed": 7,
     "outside_korea": 2
   },
-  "duplicateGroups": 929,
+  "duplicateGroups": 928,
   "suspiciousDuplicateGroups": 212,
   "issues": [
     {
@@ -4304,6 +4304,28 @@
     },
     {
       "file": "28_28185_childcare.json",
+      "id": "28185000471",
+      "source": "어린이집",
+      "name": "아메리칸더샵어린이집",
+      "address": "인천광역시 연수구 송도과학로27번길 27 관리동",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "28_28185_childcare.json",
       "id": "28185000002",
       "source": "어린이집",
       "name": "애플어린이집",
@@ -5165,28 +5187,6 @@
     },
     {
       "file": "30_30110_childcare.json",
-      "id": "30110000378",
-      "source": "어린이집",
-      "name": "센텀비스타 온뜰어린이집",
-      "address": "대전광역시 동구 대전로815번길 94 센텀비스타아파트 104동 1층",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "30_30110_childcare.json",
       "id": "30110000355",
       "source": "어린이집",
       "name": "하늘채어린이집",
@@ -5588,6 +5588,28 @@
       "source": "어린이집",
       "name": "노은예그리나어린이집",
       "address": "대전광역시 유성구 노은서로 222 (지족동, 열매마을아파트 1단지 관리동)",
+      "sourceCoordinates": {
+        "latitude": "37.566470",
+        "longitude": "126.977963"
+      },
+      "reasons": [
+        "known_placeholder",
+        "region_mismatch",
+        "duplicate_coordinate_unconfirmed"
+      ],
+      "coordinateRegions": [
+        {
+          "code": "11140",
+          "name": "서울특별시 중구"
+        }
+      ]
+    },
+    {
+      "file": "30_30200_childcare.json",
+      "id": "30200000741",
+      "source": "어린이집",
+      "name": "도안린트리어린이집",
+      "address": "대전광역시 유성구 도안대로 265 관리동 어린이집",
       "sourceCoordinates": {
         "latitude": "37.566470",
         "longitude": "126.977963"
@@ -13334,28 +13356,6 @@
     },
     {
       "file": "41_41630_childcare.json",
-      "id": "41630000045",
-      "source": "어린이집",
-      "name": "공립 디아뜰어린이집",
-      "address": "경기도 양주시 회천중앙로 313 회천중앙역 대광로제비앙 3차 공동주택 내",
-      "sourceCoordinates": {
-        "latitude": "37.566470",
-        "longitude": "126.977963"
-      },
-      "reasons": [
-        "known_placeholder",
-        "region_mismatch",
-        "duplicate_coordinate_unconfirmed"
-      ],
-      "coordinateRegions": [
-        {
-          "code": "11140",
-          "name": "서울특별시 중구"
-        }
-      ]
-    },
-    {
-      "file": "41_41630_childcare.json",
       "id": "41630000042",
       "source": "어린이집",
       "name": "공립 모아숲어린이집",
@@ -19462,6 +19462,13 @@
           "address": "인천광역시 연수구 용담로 25"
         },
         {
+          "id": "28185000471",
+          "source": "어린이집",
+          "sggCode": "28185",
+          "name": "아메리칸더샵어린이집",
+          "address": "인천광역시 연수구 송도과학로27번길 27 관리동"
+        },
+        {
           "id": "28185000469",
           "source": "어린이집",
           "sggCode": "28185",
@@ -19595,13 +19602,6 @@
           "address": "인천광역시 검단구 이음5로 15 3114동 102호(원당동, 호반써밋1차)"
         },
         {
-          "id": "30110000378",
-          "source": "어린이집",
-          "sggCode": "30110",
-          "name": "센텀비스타 온뜰어린이집",
-          "address": "대전광역시 동구 대전로815번길 94 센텀비스타아파트 104동 1층"
-        },
-        {
           "id": "30110000355",
           "source": "어린이집",
           "sggCode": "30110",
@@ -19663,6 +19663,13 @@
           "sggCode": "30200",
           "name": "노은예그리나어린이집",
           "address": "대전광역시 유성구 노은서로 222 (지족동, 열매마을아파트 1단지 관리동)"
+        },
+        {
+          "id": "30200000741",
+          "source": "어린이집",
+          "sggCode": "30200",
+          "name": "도안린트리어린이집",
+          "address": "대전광역시 유성구 도안대로 265 관리동 어린이집"
         },
         {
           "id": "30200000739",
@@ -20069,13 +20076,6 @@
           "sggCode": "41590",
           "name": "좋은친구들어린이집",
           "address": "경기도 화성시 동탄구 동탄신리천로8길 17 4060동 103호(금강펜테리움7차)"
-        },
-        {
-          "id": "41630000045",
-          "source": "어린이집",
-          "sggCode": "41630",
-          "name": "공립 디아뜰어린이집",
-          "address": "경기도 양주시 회천중앙로 313 회천중앙역 대광로제비앙 3차 공동주택 내"
         },
         {
           "id": "41630000042",
@@ -30093,27 +30093,6 @@
           "sggCode": "41150",
           "name": "예원어린이집",
           "address": "경기도 의정부시 용민로7번길 50"
-        }
-      ]
-    },
-    {
-      "coordinate": "37.737392,127.093",
-      "count": 2,
-      "classification": "shared_building",
-      "members": [
-        {
-          "id": "40200000085",
-          "source": "어린이집",
-          "sggCode": "41150",
-          "name": "보물섬어린이집",
-          "address": "경기도 의정부시 오목로 110 청구1차 아파트 유치원동"
-        },
-        {
-          "id": "40200000130",
-          "source": "어린이집",
-          "sggCode": "41150",
-          "name": "아이꿈땅어린이집",
-          "address": "경기도 의정부시 오목로 110 102동 104호(민락동, 민락청구1차아파트)"
         }
       ]
     },
