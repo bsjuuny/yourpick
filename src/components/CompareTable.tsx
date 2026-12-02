@@ -246,11 +246,12 @@ function criterionRows(criterion: CriterionMeta, data: Institution[]): Row[] {
                 key: 'life-extra', label: '연장·통학',
                 render: (item) => {
                     const facts = lifeFacts(item);
-                    if (facts.extended.length === 0 && !facts.bus) return <span className="text-xs font-bold text-slate-400">공시 없음</span>;
+                    if (facts.extended.length === 0 && !facts.bus && !facts.busNotOperated) return <span className="text-xs font-bold text-slate-400">공시 없음</span>;
                     return (
                         <div className="flex flex-wrap justify-center gap-1.5">
                             {facts.extended.map(label => <span key={label} className="px-2 py-1 rounded-lg border bg-cyan-50 text-cyan-800 border-cyan-200 text-[11px] font-black">{label}</span>)}
                             {facts.bus && <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border bg-cyan-50 text-cyan-800 border-cyan-200 text-[11px] font-black"><Bus className="w-3 h-3" aria-hidden="true" />통학차량</span>}
+                            {facts.busNotOperated && <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border bg-slate-50 text-slate-500 border-slate-200 text-[11px] font-black"><Bus className="w-3 h-3" aria-hidden="true" />통학차량 미운영</span>}
                         </div>
                     );
                 },

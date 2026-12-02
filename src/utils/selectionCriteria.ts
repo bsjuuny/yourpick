@@ -252,6 +252,8 @@ export interface LifeFacts {
     hours: string | null;
     extended: string[];
     bus: boolean;
+    /** 공시가 통학차량 '미운영'을 명시함 (어린이집). 공시 없음과 구분한다. */
+    busNotOperated: boolean;
     cost: string | null;
     availability: { label: string; tone: 'open' | 'tight' | 'waitlist' };
     /** 입소 대상이 제한될 수 있는 기관 (직장어린이집) */
@@ -284,6 +286,7 @@ export function lifeFacts(item: Institution): LifeFacts {
         hours,
         extended: [...new Set(extended)],
         bus: item.hasSchoolBus,
+        busNotOperated: !item.hasSchoolBus && item.schoolBusStatus === '미운영',
         cost: item.expenseLevel && item.expenseLevel !== '-' ? item.expenseLevel : null,
         availability,
         priority: item.type === '직장' ? '직장 자녀 우선' : null,

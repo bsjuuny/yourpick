@@ -69,6 +69,13 @@ test('every committed institution can be assessed without throwing', () => {
     assert.ok(count > 20000);
 });
 
+test('통학차량 미운영 공시는 공시 없음과 구분된다', () => {
+    assert.equal(c.lifeFacts({ ...base, hasSchoolBus: false, schoolBusStatus: '미운영' }).busNotOperated, true);
+    assert.equal(c.lifeFacts({ ...base, hasSchoolBus: false, schoolBusStatus: '확인 필요' }).busNotOperated, false);
+    assert.equal(c.lifeFacts({ ...base, hasSchoolBus: false }).busNotOperated, false);
+    assert.equal(c.lifeFacts({ ...base, hasSchoolBus: true, schoolBusStatus: '운영' }).busNotOperated, false);
+});
+
 test('operating hours are shown in one format for both sources', () => {
     assert.equal(c.lifeFacts({ ...base, source: '유치원', operatingHours: '09시00분~18시00분' }).hours, '09:00 ~ 18:00');
     assert.equal(c.lifeFacts({ ...base, source: '어린이집', operatingHours: '평일기준시간 : 07:30 ~ 24:00 (야간연장)' }).hours, '07:30 ~ 24:00');

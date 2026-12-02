@@ -59,6 +59,16 @@ test('school bus: operation is shown but boarding is never claimed', () => {
     assert.equal(f.checkCommute(base, 'bus', null).status, 'unknown');
 });
 
+test('school bus: 공시상 미운영은 공시 없음과 구분한다', () => {
+    const none = f.checkCommute({ ...base, hasSchoolBus: false, schoolBusStatus: '미운영' }, 'bus', null);
+    assert.equal(none.status, 'unmet');
+    assert.match(none.reason, /미운영/);
+    const unknown = f.checkCommute({ ...base, hasSchoolBus: false, schoolBusStatus: '확인 필요' }, 'bus', null);
+    assert.equal(unknown.status, 'unknown');
+    assert.match(unknown.reason, /공시 없음/);
+    assert.equal(f.checkCommute({ ...base, hasSchoolBus: true, schoolBusStatus: '운영' }, 'bus', null).status, 'unknown');
+});
+
 test('straight distance is labelled as such and skipped for unconfirmed coordinates', () => {
     const here = { kind: 'dong', label: '미성동', lat: 37.4743, lng: 126.9149, sggCode: '11620' };
     const r = f.assessFit(base, cond(), here);

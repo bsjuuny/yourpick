@@ -193,6 +193,8 @@ export function checkCommute(item: Institution, mode: CommuteMode, maxMinutes: n
     if (mode === 'bus') {
         // 공시는 운영 여부만 알려 준다. 우리 동네를 지나는지, 자리가 있는지는 알 수 없다.
         if (item.hasSchoolBus) return { status: 'unknown', reason: '통학차량 운영 · 노선과 탑승 가능 여부는 직접 확인' };
+        // 어린이집 공시는 '운영'/'미운영'을 명시한다. '미운영'은 공시가 없는 것과 다르다.
+        if (item.schoolBusStatus === '미운영') return { status: 'unmet', reason: '통학차량 미운영(공시)' };
         return { status: 'unknown', reason: '통학차량 운영 공시 없음 · 직접 확인' };
     }
     const limit = maxMinutes ? ` (편도 ${maxMinutes}분 이내)` : '';

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node.js CommonJS entry point. */
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
