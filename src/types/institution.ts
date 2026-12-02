@@ -21,6 +21,7 @@ export interface Institution {
     currentPupils: number; // 현원
     operatingHours: string;
     hasSchoolBus: boolean;
+    schoolBusStatus?: '운영' | '미운영' | '확인 필요';
     expenseLevel: string;
     ageRange: string;
     teacherRatio?: string; // 전문 교사 비율

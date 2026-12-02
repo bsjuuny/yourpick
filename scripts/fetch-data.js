@@ -11,6 +11,7 @@ const { loadApiEnvironment, parseSourceSelection } = require('./api-environment'
 const { classifyChildcareResponse, runPreflight } = require('./data-preflight');
 const { compareCounts, regionFiles, unavailableChildcareFiles, isPlaceholder } = require('./check-data-counts.cjs');
 const { findBrokenText } = require('./check-data-encoding.cjs');
+const { parseChildcareSchoolBus } = require('./school-bus.cjs');
 
 const API_CONFIG = loadApiEnvironment();
 const API_KEY = API_CONFIG.kindergartenKey;
@@ -872,7 +873,7 @@ function normalizeChildcareData(items, sidoCode, sggCode) {
             const phone = sanitizePhone(item.crtelno);
             const capacity = parseInt(item.crcapat) || 0;
             const currentPupils = parseInt(item.crchcnt) || 0;
-            const hasSchoolBus = (item.crcargbname || '').includes('운용');
+            const { hasSchoolBus, status: schoolBusStatus } = parseChildcareSchoolBus(item.crcargbname);
             const cctvCount = parseInt(item.cctvinstlcnt) || 0;
 
             // 교사 전문성 비율 (보육교사+특수교사 / 전체직원)
@@ -966,6 +967,7 @@ function normalizeChildcareData(items, sidoCode, sggCode) {
                 mealStatus,
                 operatingHours: '-',
                 hasSchoolBus,
+                schoolBusStatus,
                 expenseLevel: '-',
                 ageRange,
                 ageBreakdown: Object.keys(ageBreakdown).length > 0 ? ageBreakdown : undefined,
