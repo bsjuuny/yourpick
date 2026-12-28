@@ -12,6 +12,7 @@ const { classifyChildcareResponse, runPreflight } = require('./data-preflight');
 const { compareCounts, regionFiles, unavailableChildcareFiles, isPlaceholder } = require('./check-data-counts.cjs');
 const { findBrokenText } = require('./check-data-encoding.cjs');
 const { parseChildcareSchoolBus } = require('./school-bus.cjs');
+const { countPersonalData, scrubPersonalData } = require('./personal-data.cjs');
 
 const API_CONFIG = loadApiEnvironment();
 const API_KEY = API_CONFIG.kindergartenKey;
@@ -19,10 +20,9 @@ const CHILDCARE_API_KEY = API_CONFIG.childcareKey;
 
 // 휴대전화 번호(010/011/016/017/018/019)는 가정어린이집 원장 개인 번호일 수 있어 공개 데이터에서 제외.
 // 유선/대표번호(02-, 031-, 070- 등)는 그대로 유지. 누락 값은 기존 규칙대로 '-'.
-const MOBILE_PHONE_RE = /(^|[^\d])\(?01[016789]\)?[-.\s)]*\d{3,4}[-.\s]*\d{4}(?!\d)/;
 function sanitizePhone(value) {
     if (!value) return '-';
-    return MOBILE_PHONE_RE.test(String(value)) ? '-' : value;
+    return countPersonalData(String(value)).mobile > 0 ? '-' : value;
 }
 
 const REGIONS = [
@@ -797,8 +797,8 @@ function validateStagedCollection(stagingDir, dataDir) {
 
 function fetchChildcareApi(sggCode) {
     return new Promise((resolve, reject) => {
-        const url = `http://api.childcare.go.kr/mediate/rest/cpmsapi030/cpmsapi030/request?key=${CHILDCARE_API_KEY}&arcode=${sggCode}`;
-        http.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+        const url = `${API_CONFIG.childcareApiUrl}?key=${CHILDCARE_API_KEY}&arcode=${sggCode}`;
+        (url.startsWith('https:') ? https : http).get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
             readApiResponse(res).then(resolve, reject);
         }).on('error', reject);
     });
@@ -1058,7 +1058,7 @@ async function run(args = process.argv.slice(2), options = {}) {
                     });
 
                     const filename = `${sido.sidoCode}_${sgg.sggCode}.json`;
-                    fs.writeFileSync(path.join(stagingDir, filename), JSON.stringify(normalizedList), 'utf-8');
+                    fs.writeFileSync(path.join(stagingDir, filename), JSON.stringify(scrubPersonalData(normalizedList)), 'utf-8');
                     fetchedThisRun.add(filename);
                     console.log(`✅ Saved ${normalizedList.length} institutions to ${filename}`);
 
@@ -1110,7 +1110,7 @@ async function run(args = process.argv.slice(2), options = {}) {
 
                         const normalizedList = normalizeChildcareData(items, sido.sidoCode, sgg.sggCode);
                         const filename = `${sido.sidoCode}_${sgg.sggCode}_childcare.json`;
-                        fs.writeFileSync(path.join(stagingDir, filename), JSON.stringify(normalizedList), 'utf-8');
+                        fs.writeFileSync(path.join(stagingDir, filename), JSON.stringify(scrubPersonalData(normalizedList)), 'utf-8');
                         fetchedThisRun.add(filename);
                         console.log(`   ✅ Saved ${normalizedList.length} childcare centers to ${filename}`);
 

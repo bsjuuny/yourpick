@@ -7,6 +7,13 @@ const ENV_NAMES = Object.freeze({
     childcare: 'CHILDCARE_API_KEY',
 });
 
+// 키가 주소에 실리므로 HTTPS 로 부른다. 제공처가 HTTPS 를 지원하지 않는 것이 확인되면
+// CHILDCARE_API_INSECURE_HTTP=1 로만 평문 HTTP 로 되돌린다. 실패해도 HTTP 로 자동 전환하지 않는다.
+function childcareApiUrl(env = process.env) {
+    const scheme = env.CHILDCARE_API_INSECURE_HTTP === '1' ? 'http' : 'https';
+    return `${scheme}://api.childcare.go.kr/mediate/rest/cpmsapi030/cpmsapi030/request`;
+}
+
 function loadApiEnvironment(options = {}) {
     const envFile = options.envFile || path.resolve(__dirname, '../.env.local');
     const loaded = { ...(options.env || process.env) };
@@ -18,6 +25,7 @@ function loadApiEnvironment(options = {}) {
     return {
         kindergartenKey: loaded[ENV_NAMES.kindergarten]?.trim() || '',
         childcareKey: loaded[ENV_NAMES.childcare]?.trim() || '',
+        childcareApiUrl: childcareApiUrl(loaded),
         envFile,
     };
 }
@@ -40,4 +48,4 @@ function parseSourceSelection(args = []) {
     };
 }
 
-module.exports = { ENV_NAMES, loadApiEnvironment, parseSourceSelection };
+module.exports = { ENV_NAMES, loadApiEnvironment, parseSourceSelection, childcareApiUrl };

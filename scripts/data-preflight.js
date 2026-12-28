@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node.js CommonJS helper. */
 const http = require('http');
 const https = require('https');
-const { ENV_NAMES } = require('./api-environment');
+const { ENV_NAMES, childcareApiUrl } = require('./api-environment');
 
 class PreflightError extends Error {
     constructor(message, exitCode) {
@@ -94,10 +94,10 @@ function createLiveChecks(config) {
             }
         },
         requestChildcare: async () => {
-            const url = new URL('http://api.childcare.go.kr/mediate/rest/cpmsapi030/cpmsapi030/request');
+            const url = new URL(config.childcareApiUrl || childcareApiUrl());
             url.searchParams.set('key', config.childcareKey);
             url.searchParams.set('arcode', '11110');
-            return requestText(url, http);
+            return requestText(url, url.protocol === 'https:' ? https : http);
         },
     };
 }

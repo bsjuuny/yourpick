@@ -8,6 +8,8 @@
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
+const https = require('https');
+const { childcareApiUrl } = require('./api-environment');
 const { readApiResponse } = require('./read-api-response');
 
 require('dotenv').config({ path: path.resolve(__dirname, '../.env.local') });
@@ -24,8 +26,9 @@ function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 function fetchChildcareApi(sggCode) {
     return new Promise((resolve, reject) => {
-        const url = `http://api.childcare.go.kr/mediate/rest/cpmsapi030/cpmsapi030/request?key=${CHILDCARE_API_KEY}&arcode=${sggCode}`;
-        http.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+        const url = `${childcareApiUrl()}?key=${CHILDCARE_API_KEY}&arcode=${sggCode}`;
+        const transport = url.startsWith('https:') ? https : http;
+        transport.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
             readApiResponse(res).then(resolve, reject);
         }).on('error', reject);
     });
