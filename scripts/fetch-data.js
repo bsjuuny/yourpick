@@ -758,6 +758,45 @@ function commitStagedCollection({ stagingDir, dataDir, fetched, includeRegions, 
     replaceFileAtomically(auditReport, path.resolve(__dirname, '../docs/coordinate-audit.json'));
 }
 
+// 한 번에 이보다 많은 지역이 급감하면 지역 코드 변경·API 장애일 가능성이 커서 옛 데이터 유지로 넘기지 않는다.
+const MAX_HELD_REGIONS = 5;
+
+/**
+ * 기관 수가 급감한 지역은 이번 수집분을 버리고 옛 파일을 유지한다. 나머지 지역은 그대로 반영된다.
+ * (2027-01: 사천시 유치원이 18 → 12 로 줄어 전국 갱신이 통째로 막혔다.)
+ * 전체 합계가 급감했거나 급감 지역이 MAX_HELD_REGIONS 보다 많으면 아무것도 하지 않는다 → 뒤의 검증이 수집을 중단한다.
+ * 유지한 파일은 fetched 에서 빼므로 수집 기록(fetch-manifest)의 날짜도 예전 그대로 남는다.
+ */
+function holdShrunkRegions(stagingDir, dataDir, fetched) {
+    const regions = JSON.parse(fs.readFileSync(path.join(stagingDir, 'regions.json'), 'utf8'));
+    const unavailable = unavailableChildcareFiles(regions);
+    const count = (file) => {
+        try {
+            const records = JSON.parse(fs.readFileSync(file, 'utf8'));
+            return Array.isArray(records) ? records.length : undefined;
+        } catch { return undefined; } // 없거나 깨진 파일은 뒤의 검증이 판단한다
+    };
+    const current = {};
+    const baseline = {};
+    for (const name of regionFiles(regions)) {
+        if (unavailable.has(name)) continue;
+        const now = count(path.join(stagingDir, name));
+        if (now === undefined) continue;
+        current[name] = now;
+        const before = count(path.join(dataDir, name));
+        if (before !== undefined) baseline[name] = before;
+    }
+
+    const { regionDrops, totalDropped } = compareCounts(current, baseline);
+    if (totalDropped || regionDrops.length === 0 || regionDrops.length > MAX_HELD_REGIONS) return [];
+    for (const { file, before, now } of regionDrops) {
+        fs.copyFileSync(path.join(dataDir, file), path.join(stagingDir, file));
+        fetched.delete(file);
+        console.log(`⚠️ 기관 수 급감 — 옛 데이터 유지: ${file} ${before} → ${now}`);
+    }
+    return regionDrops;
+}
+
 function validateStagedCollection(stagingDir, dataDir) {
     const regions = JSON.parse(fs.readFileSync(path.join(stagingDir, 'regions.json'), 'utf8'));
     const files = regionFiles(regions);
@@ -1124,6 +1163,7 @@ async function run(args = process.argv.slice(2), options = {}) {
         }
 
         assertCollectionComplete(selection, fetchedThisRun);
+        holdShrunkRegions(stagingDir, dataDir, fetchedThisRun);
         const auditReport = path.join(stagingDir, 'coordinate-audit.json');
         auditDirectory(stagingDir, { write: true, reportPath: auditReport });
         validateStagedCollection(stagingDir, dataDir);
@@ -1149,4 +1189,4 @@ if (require.main === module) {
         process.exitCode = error.exitCode || 1;
     });
 }
-module.exports = { run, validateStagedCollection, normalizeData, normalizeChildcareData, parseXmlItems, classifyChildcareResponse, kindergartenAgeClasses, childcareAgeClasses, kindergartenBasis };
+module.exports = { run, validateStagedCollection, holdShrunkRegions, MAX_HELD_REGIONS, normalizeData, normalizeChildcareData, parseXmlItems, classifyChildcareResponse, kindergartenAgeClasses, childcareAgeClasses, kindergartenBasis };

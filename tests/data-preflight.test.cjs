@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const { loadApiEnvironment, parseSourceSelection } = require('../scripts/api-environment');
+const { ENV_NAMES, loadApiEnvironment, parseSourceSelection } = require('../scripts/api-environment');
 const {
     assertRequiredConfiguration,
     classifyKindergartenResponse,
@@ -24,9 +24,9 @@ test('default collection requires both sources; partial collection must be expli
 test('.env.local loading is shared and existing environment variables keep precedence', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'yourpick-env-'));
     const envFile = path.join(dir, '.env.local');
-    fs.writeFileSync(envFile, 'NEXT_PUBLIC_CHILDINFO_API_KEY=file-kinder\nCHILDCARE_API_KEY=file-childcare\n');
+    fs.writeFileSync(envFile, `${ENV_NAMES.kindergarten}=file-kinder\n${ENV_NAMES.childcare}=file-childcare\n`);
     try {
-        const loaded = loadApiEnvironment({ envFile, env: { CHILDCARE_API_KEY: 'runtime-childcare' } });
+        const loaded = loadApiEnvironment({ envFile, env: { [ENV_NAMES.childcare]: 'runtime-childcare' } });
         assert.equal(loaded.kindergartenKey, 'file-kinder');
         assert.equal(loaded.childcareKey, 'runtime-childcare');
     } finally {
@@ -183,6 +183,81 @@ test('staged collection rejects a large regional count drop before commit', () =
         assert.doesNotThrow(() => validateStagedCollection(staged, existing));
     } finally {
         fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
+test('a region whose count collapsed keeps its old file while other regions are refreshed', () => {
+    const { holdShrunkRegions, validateStagedCollection, MAX_HELD_REGIONS } = require('../scripts/fetch-data');
+    const records = (count, tag) => Array.from({ length: count }, (_, index) => ({
+        id: `K${tag}${1000 + index}`, name: `유치원 테스트 ${tag}-${index + 1}`, address: '테스트로 1', source: '유치원',
+    }));
+    const setup = (sggCodes) => {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'yourpick-hold-'));
+        const existing = path.join(root, 'existing');
+        const staged = path.join(root, 'staged');
+        fs.mkdirSync(existing);
+        fs.mkdirSync(staged);
+        const regions = [{ sidoCode: '48', sidoName: '테스트도', sggList: sggCodes.map(sggCode => ({ sggCode, sggName: `시${sggCode}` })) }];
+        fs.writeFileSync(path.join(staged, 'regions.json'), JSON.stringify(regions));
+        const write = (dir, name, list) => fs.writeFileSync(path.join(dir, name), JSON.stringify(list));
+        const read = (dir, name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+        return { root, existing, staged, write, read };
+    };
+
+    // 한 지역만 18 → 12 로 줄고, 다른 지역은 20 → 21 로 늘었다.
+    const one = setup(['48240', '48250']);
+    try {
+        for (const code of ['48240', '48250']) {
+            one.write(one.existing, `48_${code}_childcare.json`, records(100, `c${code}`));
+            one.write(one.staged, `48_${code}_childcare.json`, records(100, `c${code}`));
+        }
+        one.write(one.existing, '48_48240.json', records(18, 'old'));
+        one.write(one.staged, '48_48240.json', records(12, 'new'));
+        one.write(one.existing, '48_48250.json', records(20, 'old'));
+        one.write(one.staged, '48_48250.json', records(21, 'new'));
+        const fetched = new Set(['48_48240.json', '48_48250.json', '48_48240_childcare.json', '48_48250_childcare.json']);
+
+        const held = holdShrunkRegions(one.staged, one.existing, fetched);
+        assert.deepEqual(held, [{ file: '48_48240.json', before: 18, now: 12 }]);
+        assert.equal(fetched.has('48_48240.json'), false, '유지한 파일은 반영·수집 기록 대상에서 빠진다');
+        assert.equal(fetched.has('48_48250.json'), true);
+        assert.equal(one.read(one.staged, '48_48240.json')[0].id, 'Kold1000', '옛 데이터로 되돌린다');
+        assert.equal(one.read(one.staged, '48_48250.json').length, 21);
+        assert.doesNotThrow(() => validateStagedCollection(one.staged, one.existing));
+    } finally {
+        fs.rmSync(one.root, { recursive: true, force: true });
+    }
+
+    // 급감 지역이 상한보다 많으면 아무것도 유지하지 않고, 뒤의 검증이 수집을 중단한다.
+    const codes = Array.from({ length: MAX_HELD_REGIONS + 1 }, (_, index) => String(48100 + index));
+    const many = setup([...codes, '48900']);
+    try {
+        for (const code of [...codes, '48900']) {
+            many.write(many.existing, `48_${code}_childcare.json`, records(100, `c${code}`));
+            many.write(many.staged, `48_${code}_childcare.json`, records(100, `c${code}`));
+            many.write(many.existing, `48_${code}.json`, records(10, `o${code}`));
+            many.write(many.staged, `48_${code}.json`, records(code === '48900' ? 10 : 5, `n${code}`));
+        }
+        const fetched = new Set(codes.map(code => `48_${code}.json`));
+        assert.deepEqual(holdShrunkRegions(many.staged, many.existing, fetched), []);
+        assert.equal(fetched.size, codes.length);
+        assert.throws(() => validateStagedCollection(many.staged, many.existing), /기관 수 감소 검증/);
+    } finally {
+        fs.rmSync(many.root, { recursive: true, force: true });
+    }
+
+    // 전체 합계가 급감하면 지역 하나뿐이어도 유지하지 않는다.
+    const total = setup(['48240']);
+    try {
+        total.write(total.existing, '48_48240.json', records(18, 'old'));
+        total.write(total.staged, '48_48240.json', records(12, 'new'));
+        total.write(total.existing, '48_48240_childcare.json', records(30, 'c'));
+        total.write(total.staged, '48_48240_childcare.json', records(30, 'c'));
+        const fetched = new Set(['48_48240.json']);
+        assert.deepEqual(holdShrunkRegions(total.staged, total.existing, fetched), []);
+        assert.throws(() => validateStagedCollection(total.staged, total.existing), /기관 수 감소 검증/);
+    } finally {
+        fs.rmSync(total.root, { recursive: true, force: true });
     }
 });
 

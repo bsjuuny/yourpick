@@ -27,6 +27,7 @@ function unavailableChildcareFiles(regions) {
 
 function compareCounts(current, baseline) {
     const problems = [];
+    const regionDrops = []; // 직전 데이터가 있는 지역의 급감. 수집기가 옛 파일을 유지할 수 있는 대상이다.
     let currentTotal = 0;
     let baselineTotal = 0;
     for (const [file, now] of Object.entries(current)) {
@@ -34,16 +35,17 @@ function compareCounts(current, baseline) {
         currentTotal += now;
         if (before === undefined) continue;
         baselineTotal += before;
-        if (before > 0 && now === 0) problems.push(`${file}: ${before} → 0`);
-        else if (before >= 10 && now < before * MIN_RATIO) problems.push(`${file}: ${before} → ${now}`);
+        if ((before > 0 && now === 0) || (before >= 10 && now < before * MIN_RATIO)) {
+            problems.push(`${file}: ${before} → ${now}`);
+            regionDrops.push({ file, before, now });
+        }
     }
     for (const [file, now] of Object.entries(current)) {
         if (baseline[file] === undefined && now === 0) problems.push(`${file}: new region with 0 facilities`);
     }
-    if (baselineTotal > 0 && currentTotal < baselineTotal * MIN_TOTAL_RATIO) {
-        problems.push(`total: ${baselineTotal} → ${currentTotal}`);
-    }
-    return { problems, currentTotal, baselineTotal };
+    const totalDropped = baselineTotal > 0 && currentTotal < baselineTotal * MIN_TOTAL_RATIO;
+    if (totalDropped) problems.push(`total: ${baselineTotal} → ${currentTotal}`);
+    return { problems, regionDrops, totalDropped, currentTotal, baselineTotal };
 }
 
 function readCount(text) {
